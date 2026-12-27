@@ -8,7 +8,7 @@ import { Faq } from "@/components/Faq";
 import { PhoneScreen } from "@/components/Screen";
 import { StepPicker } from "@/components/StepPicker";
 import { marketAlt, marketArt } from "@/lib/art";
-import { articles, markets, pickFaqs } from "@/lib/site";
+import { articles, markets, pickFaqs, quotes } from "@/lib/site";
 import laptop from "@/public/images/laptop.webp";
 import city from "@/public/images/slide-city.webp";
 import desk from "@/public/images/slide-desk.webp";
@@ -90,7 +90,16 @@ export default function Home() {
         <ul className="guide-grid" data-reveal>{articles.map((a) => <li key={a.slug}><Link href={`/learn/${a.slug}`}><span>{a.minutes} min read</span><h3>{a.title}</h3><p>{a.summary}</p></Link></li>)}</ul>
       </section>
 
-      <section className="wrap split split-top" data-reveal style={{ marginBottom: 128 }}>
+      <section className="wrap" data-reveal>
+        <div className="panel">
+          <h2>Heard from our clients</h2>
+          <ul className="quotes">
+            {quotes.map((quote) => <li key={quote.name}><figure><blockquote>{quote.text}</blockquote><figcaption><b>{quote.name}</b>{quote.detail}</figcaption></figure></li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section className="wrap split split-top block" data-reveal>
         <div><h2>Frequently asked questions</h2><p>The short answers. There are more on the <Link className="more" href="/help">help page</Link>.</p></div>
         <Faq items={pickFaqs(0, 2, 1, 4, 6, 7)} />
       </section>
