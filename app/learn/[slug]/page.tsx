@@ -22,7 +22,7 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <>
       <article>
-        <header className="page-top" data-image="false">
+        <header className="page-top" data-plain="true">
           <div className="wrap">
             <Link className="crumb" href="/learn">All guides</Link>
             <h1>{article.title}</h1>

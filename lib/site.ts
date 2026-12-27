@@ -9,7 +9,7 @@ export const company = {
   email: "help@example.com",
   phone: "+1 (555) 010-0142",
   hours: "Monday to Friday, all day and night",
-  sampleNote: "Preview site. Prices, terms and company details are samples.",
+  sampleNote: "Preview site. Prices, terms, client quotes and company details are samples.",
 };
 
 export const riskLine =
@@ -227,3 +227,23 @@ export const legal: Record<"risk" | "terms" | "privacy", { title: string; intro:
 
 export type FaqItem = { q: string; a: string };
 export const pickFaqs = (...questions: number[]): FaqItem[] => questions.map((i) => faqs[i]);
+
+/** Sample client quotes. Replace them with real ones, with permission, before launch. */
+export const quotes = [
+  { text: "I could see what the trade cost before I pressed Buy. My last broker made me work it out afterwards.", name: "Daniel M.", detail: "Standard account" },
+  { text: "I stayed on the demo for a month. When I switched, everything was where I left it.", name: "Amara O.", detail: "Started on the demo" },
+  { text: "I asked a question late on a Wednesday and a person answered it.", name: "Lukas B.", detail: "Raw account" },
+  { text: "Gold, Apple and the euro on one screen. That is all I wanted.", name: "Priya S.", detail: "Standard account" },
+  { text: "The guides are short enough to finish. The one on stop losses changed how I trade.", name: "Tom H.", detail: "Standard account" },
+  { text: "I check my positions on the train and close them from my phone if I need to.", name: "Sofia R.", detail: "Raw account" },
+];
+
+/** The markets in the account table: what they are quoted on, and the sample spread on each account. */
+export const accountTabs = [
+  { id: "forex", name: "Forex", line: "Currency pairs", example: "EUR/USD", standard: "1.0 pips", raw: "0.1 pips", leverage: 30 },
+  { id: "shares", name: "Shares", line: "Large companies", example: "Apple", standard: "$0.02", raw: "$0.01", leverage: 5 },
+  { id: "indices", name: "Indices", line: "Whole markets", example: "US 500", standard: "0.4 points", raw: "0.2 points", leverage: 20 },
+  { id: "commodities", name: "Commodities", line: "Gold, oil and gas", example: "gold", standard: "$0.15", raw: "$0.08", leverage: 20 },
+  { id: "crypto", name: "Crypto", line: "Bitcoin and more", example: "Bitcoin", standard: "0.05%", raw: "0.03%", leverage: 2 },
+];
+export const accountSizes = [50, 500, 1000, 5000, 10000];

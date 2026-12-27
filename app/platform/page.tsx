@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/Button";
 import { Closing } from "@/components/Closing";
-import { DeskScreen, PhoneScreen } from "@/components/Screen";
+import { FilledPhone, HomePhone } from "@/components/Phone";
+import { DeskScreen } from "@/components/Screen";
 
 export const metadata: Metadata = { title: "Platform", description: "Trade in your browser or on your phone. Charts, orders and costs on one screen." };
 
@@ -26,8 +27,8 @@ export default function Platform() {
         <h2>The tools you use every day</h2>
         <div className="trio">{tools.map(([title, text]) => <div key={title}><h3>{title}</h3><p>{text}</p></div>)}</div>
       </section>
-      <section className="wrap split" data-reveal style={{ marginBottom: 128 }}>
-        <div className="phone-stage"><PhoneScreen /></div>
+      <section className="wrap split stage-row" data-reveal>
+        <div className="phone-stage"><HomePhone /><FilledPhone /></div>
         <div>
           <h2>Take it with you</h2>
           <p>The phone app has the same markets, orders and watchlist as the web platform.</p>

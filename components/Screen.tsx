@@ -1,4 +1,4 @@
-import { linePath, walk } from "@/lib/chart";
+import { walk } from "@/lib/chart";
 import "./screen.css";
 
 const rows: [symbol: string, name: string, price: string, change: number, seed: number][] = [
@@ -73,24 +73,6 @@ export function DeskScreen() {
           <div className="plain"><dt>Spread cost</dt><dd className="num">$1.00</dd></div>
         </dl>
         <div className="desk-sides"><span className="side-sell">Sell<b className="num">1.0851</b></span><span className="side-buy">Buy<b className="num">1.0852</b></span></div>
-      </div>
-    </div>
-  );
-}
-
-export function PhoneScreen() {
-  return (
-    <div className="phone">
-      <div className="phone-glass">
-        <div className="phone-top num"><span>9:41</span><i /></div>
-        <p className="phone-label">Balance</p>
-        <p className="phone-balance num">$4,218.60</p>
-        <svg viewBox="0 0 260 84" className="phone-chart" aria-hidden="true"><path d={linePath(walk(14, 40, 0.8), 260, 84)} /></svg>
-        <ul>
-          {rows.slice(0, 5).map(([symbol, name, price, change]) => (
-            <li key={symbol}><span><b>{symbol}</b>{name}</span><span className="num"><b>{price}</b><Change value={change} /></span></li>
-          ))}
-        </ul>
       </div>
     </div>
   );

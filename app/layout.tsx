@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Familjen_Grotesk } from "next/font/google";
+import { Geologica } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Reveal } from "@/components/Reveal";
@@ -7,7 +7,7 @@ import { Ticker } from "@/components/Ticker";
 import "./base.css";
 import "./site.css";
 
-const font = Familjen_Grotesk({ subsets: ["latin"], variable: "--font" });
+const font = Geologica({ subsets: ["latin"], variable: "--font" });
 
 export const metadata: Metadata = {
   title: { default: "Quantpip | One account for every market", template: "%s | Quantpip" },

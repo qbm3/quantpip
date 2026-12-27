@@ -1,29 +1,17 @@
 import type { Metadata } from "next";
-import { Button } from "@/components/Button";
+import { AccountPicker } from "@/components/AccountPicker";
 import { Closing } from "@/components/Closing";
 import { Faq } from "@/components/Faq";
 import { PageTop } from "@/components/PageTop";
-import { accounts, pickFaqs } from "@/lib/site";
+import { pickFaqs } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Accounts and costs", description: "Compare the Demo, Standard and Raw accounts: spreads, commission and first deposit." };
-
-const rows = [["Spread on EUR/USD", "spread"], ["Commission", "commission"], ["First deposit", "deposit"], ["Funds", "funds"]] as const;
 
 export default function Accounts() {
   return (
     <>
       <PageTop title="Accounts and what they cost" text="Every account gets the same markets, platform and support. The only difference is how you pay for a trade." />
-      <section className="wrap block">
-        <div className="table-scroll">
-          <table className="table compare">
-            <thead><tr><th scope="col"><span className="sr">Feature</span></th>{accounts.map((a) => <th scope="col" key={a.id}><h2 style={{ fontSize: 30, color: "var(--ink)" }}>{a.name}</h2></th>)}</tr></thead>
-            <tbody>
-              {rows.map(([label, key]) => <tr key={key}><th scope="row">{label}</th>{accounts.map((a) => <td key={a.id} style={{ whiteSpace: "normal" }}>{a[key]}</td>)}</tr>)}
-              <tr><td />{accounts.map((a) => <td key={a.id}><Button href="/open-account" kind={a.id === "demo" ? "quiet" : "main"}>{a.action}</Button></td>)}</tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+      <section className="wrap block"><AccountPicker /></section>
       <section className="band">
         <div className="wrap split" data-reveal>
           <div>
