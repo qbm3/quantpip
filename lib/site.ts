@@ -9,7 +9,7 @@ export const company = {
   email: "help@example.com",
   phone: "+1 (555) 010-0142",
   hours: "Monday to Friday, all day and night",
-  sampleNote: "Preview site. Prices, terms and company details are samples.",
+  sampleNote: "Preview site. Prices, terms, client quotes and company details are samples.",
 };
 
 export const riskLine =
@@ -227,3 +227,10 @@ export const legal: Record<"risk" | "terms" | "privacy", { title: string; intro:
 
 export type FaqItem = { q: string; a: string };
 export const pickFaqs = (...questions: number[]): FaqItem[] => questions.map((i) => faqs[i]);
+
+/** Sample client quotes. Replace them with real ones, with permission, before launch. */
+export const quotes = [
+  { text: "I could see what the trade cost before I pressed Buy. My last broker made me work it out afterwards.", name: "Daniel M.", detail: "Standard account" },
+  { text: "I asked a question late on a Wednesday and a person answered it.", name: "Lukas B.", detail: "Raw account" },
+  { text: "I check my positions on the train and close them from my phone if I need to.", name: "Sofia R.", detail: "Raw account" },
+];

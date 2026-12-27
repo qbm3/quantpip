@@ -220,3 +220,11 @@ h2 + p { color: var(--soft); font-size: 19px; line-height: 1.5; margin-top: 16px
   .guides span { grid-row: 3; }
 }
 @media (max-width: 400px) { .header .logo { font-size: 19px; } }
+
+/* Client quotes */
+.quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+.quotes figure { height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 36px; padding: 30px; border-radius: var(--radius); border: 1px solid var(--line); }
+.quotes blockquote { margin: 0; font-size: 20px; line-height: 1.45; letter-spacing: -0.01em; }
+.quotes figcaption { font-size: 15px; color: var(--soft); }
+.quotes b { display: block; font-size: 16px; font-weight: 600; color: var(--ink); }
+@media (max-width: 980px) { .quotes { grid-template-columns: 1fr; gap: 12px; } .quotes figure { gap: 22px; padding: 24px; } }

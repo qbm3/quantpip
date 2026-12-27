@@ -6,7 +6,7 @@ import { Faq } from "@/components/Faq";
 import { Rail } from "@/components/rail/Rail";
 import { DeskScreen } from "@/components/Screen";
 import { marketArt } from "@/lib/art";
-import { accounts, articles, markets, pickFaqs, steps } from "@/lib/site";
+import { accounts, articles, markets, pickFaqs, quotes, steps } from "@/lib/site";
 import lock from "@/public/images/safety.webp";
 
 const facts = [
@@ -111,6 +111,13 @@ export default function Home() {
           <Button href="/learn" kind="quiet">See all guides</Button>
         </div>
         <ul className="guides">{articles.map((a) => <li key={a.slug}><Link href={`/learn/${a.slug}`}><h3>{a.title}</h3><p>{a.summary}</p><span>{a.minutes} min read</span></Link></li>)}</ul>
+      </section>
+
+      <section className="wrap" data-reveal>
+        <h2>What clients say</h2>
+        <ul className="quotes">
+          {quotes.map((quote) => <li key={quote.name}><figure><blockquote>{quote.text}</blockquote><figcaption><b>{quote.name}</b>{quote.detail}</figcaption></figure></li>)}
+        </ul>
       </section>
 
       <section className="wrap split block split-top" data-reveal>
