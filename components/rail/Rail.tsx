@@ -26,8 +26,9 @@ export function Rail() {
     let stopped = false;
 
     const tick = (now: number) => {
-      // A long gap, such as a hidden tab, never makes the coins jump.
-      seconds += Math.min((now - before) / 1000, 0.05);
+      // A long gap, such as a hidden tab, never makes the coins jump. The first frame can be
+      // stamped earlier than performance.now(), so time never runs backwards either.
+      seconds += Math.min(Math.max(now - before, 0) / 1000, 0.05);
       before = now;
       rail?.draw(seconds);
       frame = requestAnimationFrame(tick);
